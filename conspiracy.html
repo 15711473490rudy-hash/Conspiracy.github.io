@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A.A.S.I. — Avian Alien Studies Institute</title>
+
+  <!-- SEO -->
+  <meta name="description" content="A.A.S.I. (Avian Alien Studies Institute) — a research initiative exploring the probability of extraterrestrial life through comparative avian cognition, astrobiology, and data science." />
+  <meta name="robots" content="index,follow" />
+  <!-- 如绑定自定义域名，可把下面 canonical 改成你的正式网址 -->
+  <link rel="canonical" href="https://<your-username>.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="A.A.S.I. — Avian Alien Studies Institute" />
+  <meta property="og:description" content="A research initiative exploring the probability of extraterrestrial life via avian cognition, astrobiology, and data science." />
+  <meta property="og:type" content="website" />
+  <!-- 若要完全零外链，可改成 data:image/svg+xml;base64,... 的大图，但多数爬虫不支持 data URL 作为 og:image -->
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=A.A.S.I." />
+
+  <!-- UX -->
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230b1220'/%3E%3Cpath d='M26 62c8-2 16-9 24-20 5 11 12 18 24 20-8 7-17 10-24 10s-16-3-24-10z' fill='%23fff'/%3E%3Cpath d='M50 22c8 0 14 6 14 14s-6 14-14 14-14-6-14-14 6-14 14-14z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <style>
+    :root{
+      --bg:#0b1220; --text:#10121a; --muted:#6b7280; --brand:#7dd3fc; --brand-2:#a78bfa; --surface:#ffffff; --ring:#0ea5e9; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0b1220; --text:#e5e7eb; --muted:#94a3b8; --surface:#0f172a; }
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    html{ scroll-behavior:smooth }
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior:auto }
+    }
+    body{
+      margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:linear-gradient(180deg, var(--bg) 0, #0b1220 30%, #0b1220 100%);
+    }
+    a{ color:var(--brand); text-decoration:none }
+    a:hover{ text-decoration:underline }
+    .wrap{ max-width:1100px; margin-inline:auto; padding: 0 20px }
+
+    header.site{
+      position:sticky; top:0; z-index:100;
+      backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border-bottom:1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+    }
+    /* color-mix 兼容性回退（旧浏览器会忽略上面一行，这里给个接近的背景/边界） */
+    @supports not (background: color-mix(in srgb, white 50%, black)){
+      header.site{ background: rgba(255,255,255,.75); border-bottom-color: rgba(107,114,128,.3) }
+      @media (prefers-color-scheme: dark){
+        header.site{ background: rgba(15,23,42,.75); border-bottom-color: rgba(148,163,184,.3) }
+      }
+    }
+
+    .site-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0 }
+    .brand{ display:flex; align-items:center; gap:12px }
+    .brand svg{ width:36px; height:36px }
+    .brand h1{ font-size: clamp(18px, 1.6vw + 10px, 24px); margin:0; letter-spacing:.3px }
+    nav a{ margin: 0 10px; font-weight:600 }
+    .cta{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 14px;
+      background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:#001420;
+      border-radius:999px; font-weight:700; box-shadow: 0 8px 30px rgba(125,211,252,.25);
+    }
+    .cta:hover{ transform: translateY(-1px); }
+
+    .hero{
+      position:relative; isolation:isolate; padding: 72px 0 36px;
+      background:
+        radial-gradient(1000px 400px at 50% -10%, rgba(125,211,252,.15), transparent),
+        radial-gradient(800px 300px at 0% 0%, rgba(167,139,250,.12), transparent);
+    }
+    .hero h2{ font-weight:900; font-size: clamp(28px, 3.2vw + 18px, 54px); line-height:1.05; margin:0 0 14px; color:#eaf6ff }
+    .hero p{ color:#c7d2fe; max-width: 780px; margin: 0 0 20px }
+    .badges{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+    .badge{
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid color-mix(in srgb, var(--brand) 60%, transparent);
+      background: color-mix(in srgb, var(--surface) 10%, transparent);
+      color:#e2e8f0
+    }
+
+    .panel{
+      background: color-mix(in srgb, var(--surface) 5%, transparent);
+      border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+      border-radius:18px; padding:22px;
+      box-shadow: 0 6px 28px rgba(0,0,0,.25) inset, 0 6px 18px rgba(0,0,0,.15);
+    }
+
+    .grid{ display:grid; gap:18px; grid-template-columns: 1fr; }
+    @media (min-width: 900px){ .grid-2{ grid-template-columns: 1.2fr .8fr } .grid-3{ grid-template-columns: repeat(3, 1fr) } }
+
+    section{ scroll-margin-top:80px; }
+    h3.section-title{ font-size: clamp(18px, 1.4vw + 12px, 28px); margin:0 0 10px; color:#eaf6ff }
+    p.lead{ font-size: 18px; color:#cbd5e1 }
+
+    .card{
+      background: color-mix(in srgb, var(--surface) 10%, transparent);
+      border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+      border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px
+    }
+    .card h4{ font-size: 18px; margin:0 }
+    .meta{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:12px }
+    .tag{ border:1px solid color-mix(in srgb, var(--brand-2) 40%, transparent); padding:2px 8px; border-radius:999px; font-weight:600 }
+
+    .list-clean{ list-style:none; padding:0; margin:0 }
+    .list-clean li{ padding:6px 0; border-bottom:1px dashed color-mix(in srgb, var(--muted) 25%, transparent) }
+
+    .footer{ margin-top:40px; padding: 40px 0; color:#cbd5e1 }
+    .small{ font-size: 12px; color: var(--muted) }
+
+    .kpi{ display:flex; align-items:center; gap:10px }
+    .kpi strong{ font-size: 28px }
+
+    .search{ display:flex; gap:10px }
+    .search input{
+      flex:1; padding:10px 12px; border-radius:12px;
+      border:1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+      background: color-mix(in srgb, var(--surface) 10%, transparent); color:inherit
+    }
+
+    .newsletter{ display:flex; gap:10px; margin-top:8px }
+    .newsletter input{
+      flex:1; padding:10px 12px; border-radius:12px;
+      border:1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+      background: color-mix(in srgb, var(--surface) 5%, transparent); color:inherit
+    }
+    .btn{ padding:10px 14px; border-radius:12px; font-weight:700; background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:#001420; border:none; cursor:pointer }
+
+    .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+  </style>
+
+  <!-- 结构化数据 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "A.A.S.I. — Avian Alien Studies Institute",
+    "alternateName": "Avian Alien Studies Institute",
+    "url": "https://example.org/aasi",
+    "logo": "https://dummyimage.com/512x512/0b1220/ffffff&text=A.A.S.I.",
+    "foundingDate": "2025",
+    "description": "Research on extraterrestrial life through avian cognition models and astrobiology.",
+    "sameAs": []
+  }
+  </script>
+
+  <!-- 小增强：搜索过滤、无跟踪订阅提示、降噪等 -->
+  <script>
+    // Simple client-side search over posts
+    function filterPosts(q){
+      q = (q || '').toLowerCase();
+      document.querySelectorAll('.post').forEach(card =>{
+        const hit = card.innerText.toLowerCase().includes(q);
+        card.style.display = hit ? '' : 'none';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () =>{
+      const input = document.querySelector('#search');
+      if(input){ input.addEventListener('input', e => filterPosts(e.target.value)); }
+
+      // 让键盘用户更快跳到主内容
+      var skip = document.getElementById('skip');
+      if(skip){ skip.addEventListener('click', () => document.querySelector('main')?.focus?.()); }
+    });
+  </script>
+</head>
+<body>
+  <a id="skip" href="#main" class="sr-only">Skip to content</a>
+
+  <header class="site" aria-label="Top">
+    <div class="wrap site-inner">
+      <div class="brand">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" role="img"><circle cx="50" cy="50" r="48" fill="#7dd3fc" opacity="0.14"/><path d="M26 62c8-2 16-9 24-20 5 11 12 18 24 20-8 7-17 10-24 10s-16-3-24-10z" fill="#7dd3fc"/><circle cx="50" cy="36" r="13" fill="#a78bfa"/></svg>
+        <h1>A.A.S.I. — Avian Alien Studies Institute</h1>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#posts">Research Notes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="cta" href="#posts" rel="noopener">Read the research</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap grid grid-2">
+        <div class="panel">
+          <h2>Exploring extraterrestrial life through the lens of avian cognition, astrobiology, and open data.</h2>
+          <p class="lead">A.A.S.I. is a research initiative synthesizing comparative animal intelligence, exoplanet climatology, and anomalous-signal analysis. We develop testable hypotheses and publish transparent methodologies.</p>
+          <div class="badges" aria-label="Highlights">
+            <span class="badge">Open Methods</span>
+            <span class="badge">Pre-Registration</span>
+            <span class="badge">Data Provenance</span>
+            <span class="badge">Ethics in Inquiry</span>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3 class="section-title">Key Indicators</h3>
+          <ul class="list-clean" aria-label="Institute KPIs">
+            <li class="kpi"><strong>4</strong> peer-discussion notes this quarter</li>
+            <li class="kpi"><strong>27</strong> exoplanetary targets in pipeline</li>
+            <li class="kpi"><strong>12</strong> avian cognition tasks benchmarked</li>
+          </ul>
+          <div class="newsletter">
+            <input type="email" placeholder="Your email (demo)" aria-label="Email address" />
+            <button class="btn" type="button" aria-label="Subscribe (demo)" onclick="alert('This is a demo site. No data is collected.')">Subscribe</button>
+          </div>
+          <p class="small">This demo page does not collect or store information.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="mission">
+      <h3 class="section-title">Mission</h3>
+      <div class="grid grid-2">
+        <div class="panel">
+          <p>A.A.S.I. investigates the plausibility of extraterrestrial intelligence by triangulating evidence from two directions: (1) <strong>abiogenesis and habitability</strong> across exoplanets, and (2) <strong>cognitive emergence</strong> on Earth using birds as convergent models for flexible problem-solving, tool use, and communication. Our premise is simple: if intelligence has evolved multiple times on one planet, it likely emerges elsewhere under analogous constraints.</p>
+          <ul>
+            <li>We conduct <em>pre-registered</em> analyses and release code.</li>
+            <li>We prioritize <em>falsifiable predictions</em> over anecdote.</li>
+            <li>We maintain a living registry of claims and counter-evidence.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p><strong>Ethics & Transparency.</strong> Our guidelines commit to non-sensational framing, clear uncertainty, and reproducibility. When we use anecdotal or historical data (e.g., UAP sightings), we treat them as <em>leads</em>, not conclusions, and we quantify reliability.</p>
+          <div class="search" role="search">
+            <label class="sr-only" for="search">Search research notes</label>
+            <input id="search" type="search" placeholder="Search research notes (client-side)" aria-describedby="search-help" />
+          </div>
+          <p id="search-help" class="small">Tip: try terms like “biosignatures”, “Bayesian”, or “UAP”.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="programs">
+      <h3 class="section-title">Programs</h3>
+      <div class="grid grid-3">
+        <div class="card">
+          <h4>Comparative Cognition</h4>
+          <p>Cross-species intelligence benchmarks using corvids and parrots to model convergent problem-solving strategies.</p>
+          <span class="tag">Cognition</span>
+        </div>
+        <div class="card">
+          <h4>Exoplanet Habitability</h4>
+          <p>Pipeline to catalog biosignature false positives/negatives and prioritize follow-up spectroscopy targets.</p>
+          <span class="tag">Astrobiology</span>
+        </div>
+        <div class="card">
+          <h4>Anomalous Data</h4>
+          <p>Structured analysis of ambiguous aerospace/astronomical datasets with strict provenance and uncertainty models.</p>
+          <span class="tag">Signal Analysis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Notes -->
+    <section class="wrap" id="posts" aria-label="Research Notes">
+      <h3 class="section-title">Research Notes — Arguments that extraterrestrial life likely exists</h3>
+      <p class="lead">Below are four posted passages presenting independent lines of reasoning. These are <em>hypotheses and evidence-weighted arguments</em>, not definitive proof.</p>
+
+      <article class="card post" id="post-1" aria-labelledby="post-1-title">
+        <h4 id="post-1-title">1) Statistical inevitability from exoplanet demographics</h4>
+        <div class="meta"><time datetime="2025-09-12">12 Sep 2025</time> · <span>Author: Research Unit H-2</span> · <span class="tag">Bayesian Prior</span> <span class="tag" title="Informal internal review">Peer Review: Pending</span></div>
+        <p>
+          With &gt;10<sup>11</sup> stars in the Milky Way and robust evidence for planetary systems being commonplace, priors for life arising at least once outside Earth are non-negligible. When we weight habitable-zone planet occurrence rates and the distribution of rocky worlds, the posterior probability of <em>some</em> biosphere existing now (or having existed) approaches unity under mild assumptions. The remaining uncertainty centers on the rate of abiogenesis and longevity of biospheres. Our current Monte Carlo experiments show that even with pessimistic abiogenesis rates, the expected number of extant biospheres in the Galaxy remains high given cosmic timescales and parallel trials.
+        </p>
+        <p class="small">Internal reference: AASI-Q3-2025-PR1. Methods preregistered; code to be released in Q4.</p>
+      </article>
+
+      <article class="card post" id="post-2" aria-labelledby="post-2-title">
+        <h4 id="post-2-title">2) Convergent intelligence evidenced by avian cognition</h4>
+        <div class="meta"><time datetime="2025-08-30">30 Aug 2025</time> · <span>Author: Comparative Lab C-1</span> · <span class="tag">Convergence</span> <span class="tag" title="Informal internal review">Peer Review: Pending</span></div>
+        <p>
+          Corvids and psittacines independently evolved complex behaviors—tool manufacture, episodic-like memory, symbolic mapping—without mammalian neocortex architectures. This suggests that <em>general-purpose problem-solving</em> is a convergent solution under selection for ecological flexibility. If intelligence is an attractor rather than an accident, then across exoplanets with long-lived stable niches, selection should repeatedly discover cognitive strategies enabling technology or at least detectable ecosystem engineering. We propose specific cross-species benchmarks (detour tasks, causal reasoning puzzles) as priors for minimal intelligence thresholds likely to appear elsewhere.
+        </p>
+        <p class="small">Internal reference: AASI-Q3-2025-CC4. Dataset: 12 tasks × 5 species; preregistration available upon request.</p>
+      </article>
+
+      <article class="card post" id="post-3" aria-labelledby="post-3-title">
+        <h4 id="post-3-title">3) Biosignature plausibility with false-positive control</h4>
+        <div class="meta"><time datetime="2025-07-18">18 Jul 2025</time> · <span>Author: Astrobio Unit HZ-A</span> · <span class="tag">Biosignatures</span> <span class="tag" title="Informal internal review">Peer Review: Pending</span></div>
+        <p>
+          Atmospheric disequilibria (e.g., co-presence of oxidants and reductants) can arise abiotically, but only within constrained geochemical regimes. By modeling stellar spectra, volcanic outgassing, and photochemical pathways, we delineate parameter spaces where O<sub>2</sub>+CH<sub>4</sub> or N<sub>2</sub>O excess more likely indicates metabolism than geology. Our rank-ordered target list emphasizes multi-line corroboration across instruments to minimize false positives. The existence of such plausible windows, plus thousands of known terrestrial-size exoplanets, increases the expectation that at least some atmospheres presently host biospheres.
+        </p>
+        <p class="small">Internal reference: AASI-Q3-2025-BIO2. Cross-instrument protocol drafted for telescope time in 2026.</p>
+      </article>
+
+      <article class="card post" id="post-4" aria-labelledby="post-4-title">
+        <h4 id="post-4-title">4) Anomalous-signal analysis consistent with non-mundane hypotheses</h4>
+        <div class="meta"><time datetime="2025-06-05">05 Jun 2025</time> · <span>Author: Signals Group S-3</span> · <span class="tag">Anomalies</span> <span class="tag" title="Informal internal review">Peer Review: Pending</span></div>
+        <p>
+          Heterogeneous datasets (astronomical transients, radar returns, pilot reports) are noisy and biased; nonetheless, a small residual subset resists mundane explanations after controlling for instrument artifacts, atmospheric phenomena, and observational error. Our pipeline uses blinded classification, provenance scoring, and Bayesian model comparison to evaluate competing hypotheses. While no single case is dispositive, the persistence of a statistically significant residual across independent sensors is consistent with the possibility of engineered or non-random phenomena, warranting continued study.
+        </p>
+        <p class="small">Internal reference: AASI-Q2-2025-SIG1. Provenance registry and red-team reviews archived.</p>
+      </article>
+    </section>
+
+    <section class="wrap" id="contact" aria-label="Contact">
+      <h3 class="section-title">Contact & Transparency</h3>
+      <div class="grid grid-2">
+        <div class="panel">
+          <p>Media, collaboration, and data requests: <a href="mailto:contact@aasi.example">contact@aasi.example</a></p>
+          <ul>
+            <li>Public data releases will be mirrored to a versioned repository.</li>
+            <li>Negative results are logged to reduce publication bias.</li>
+            <li>Methodological critiques are indexed alongside each note.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p><strong>Disclaimer.</strong> A.A.S.I. is a fictional institute created for demonstration. The content below is modeled on credible research practices and conservative scientific framing.</p>
+          <p class="small">© 2025 A.A.S.I. — Avian Alien Studies Institute. All rights reserved for this demo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="small">Designed as a single-file, lightweight site. You can host this file as-is. Dark-mode friendly, accessible landmarks, and basic client-side search included.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap" style="margin:1rem auto; color:#cbd5e1">
+      <p class="small">JavaScript is disabled. Client-side search will not function, but all content remains accessible.</p>
+    </div>
+  </noscript>
+</body>
+</html>
